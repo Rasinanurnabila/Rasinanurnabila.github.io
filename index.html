@@ -1,106 +1,606 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Rasina Nur Nabila | Academic Portfolio</title>
 
+    <meta name="description" content="Academic portfolio of Rasina Nur Nabila, undergraduate student in Sciences of Hadith and Islamic Studies at IIUC.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f7fb;
-            color: #183047;
+        :root {
+            --bg: #080d1b;
+            --surface: #10182b;
+            --surface2: #17213a;
+            --text: #f1f5ff;
+            --muted: #a1aecb;
+            --accent: #8b7cff;
+            --accent2: #48d9e8;
+            --border: rgba(255,255,255,.09);
+            --shadow: 0 20px 60px rgba(0,0,0,.22);
+        }
+
+        body.light {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --surface2: #edf1fa;
+            --text: #17213a;
+            --muted: #68748d;
+            --accent: #6654df;
+            --accent2: #079eaf;
+            --border: rgba(20,35,70,.12);
+            --shadow: 0 20px 60px rgba(25,40,80,.08);
+        }
+
+        * {
             margin: 0;
-            line-height: 1.6;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
-        header {
-            background-color: #175478;
-            color: white;
-            text-align: center;
-            padding: 35px 15px;
-        }
-
-        header h1 {
-            font-size: 32px;
-        }
-
-        nav {
-            background-color: #123c56;
-            text-align: center;
-            padding: 15px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #b9e3f5;
-        }
-
-        main {
-            max-width: 900px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        section {
-            background-color: white;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
-
-        h2 {
-            color: #175478;
-            border-bottom: 2px solid #dce8ef;
-            padding-bottom: 8px;
-        }
-
-        h3 {
-            color: #123c56;
-            margin-top: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background .35s, color .35s;
+            overflow-x: hidden;
         }
 
         a {
-            color: #175478;
+            text-decoration: none;
+            color: inherit;
         }
 
-        nav a {
-            color: white;
+        img {
+            max-width: 100%;
+            display: block;
         }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .eyebrow {
+            color: var(--accent2);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent2);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent2);
+        }
+
+        .theme-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 88vh;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.12;
+            margin: 20px 0;
+            letter-spacing: -3px;
+        }
+
+        .hero-description {
+            max-width: 580px;
+            color: var(--muted);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, var(--accent), #6657e9);
+            color: white;
+            box-shadow: 0 8px 30px rgba(120,100,240,.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent2);
+        }
+
+        .hero-meta {
+            color: var(--muted);
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hero-meta span::before {
+            content: "✦ ";
+            color: var(--accent2);
+        }
+
+        .hero-visual {
+            position: relative;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .image-frame {
+            position: absolute;
+            inset: -12px;
+            border: 1px solid var(--accent);
+            border-radius: 30px;
+            opacity: .45;
+            transform: rotate(3deg);
+            pointer-events: none;
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: 25px;
+            left: -30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 17px 22px;
+            border-radius: 14px;
+            backdrop-filter: blur(15px);
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .floating-card small {
+            color: var(--muted);
+        }
+
+        /* GENERAL SECTION */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            letter-spacing: -1.5px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            transition: .35s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin: 12px 0;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            border-radius: 13px;
+            font-size: 22px;
+        }
+
+        /* EDUCATION */
+
+        .timeline {
+            border-left: 2px solid var(--accent);
+            margin-left: 10px;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            position: absolute;
+            left: -38px;
+            top: 30px;
+            border-radius: 50%;
+            background: var(--accent2);
+            box-shadow: 0 0 15px var(--accent2);
+        }
+
+        .timeline-item h3 {
+            margin: 8px 0;
+            font-size: 19px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            color: var(--accent2);
+            font-size: 11px;
+            padding: 4px 10px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        /* SKILLS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card {
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent2);
+        }
+
+        .skill-card .skill-icon {
+            font-size: 25px;
+        }
+
+        .skill-card h3 {
+            font-size: 15px;
+            margin: 12px 0 5px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* INTERESTS */
+
+        .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .interest-tag {
+            padding: 13px 19px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .interest-tag:hover {
+            background: var(--surface2);
+            border-color: var(--accent2);
+            transform: translateY(-3px);
+        }
+
+        /* PROJECTS */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .project-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-label {
+            display: inline-block;
+            font-size: 11px;
+            color: var(--accent2);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            background:
+                radial-gradient(circle at top right, rgba(130,110,255,.2), transparent 40%),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 55px 35px;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin: 15px 0;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        /* FOOTER */
 
         footer {
-            background-color: #175478;
-            color: white;
-            text-align: center;
-            padding: 20px;
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+            color: var(--muted);
+            font-size: 12px;
         }
 
-        @media (max-width: 600px) {
-            nav a {
-                display: inline-block;
-                margin: 6px;
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* REVEAL ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .8s, transform .8s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #clock {
+            font-size: 12px;
+            color: var(--accent2);
+            margin-top: 12px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                padding: 70px 0;
             }
 
-            header h1 {
-                font-size: 26px;
+            .hero-visual {
+                max-width: 380px;
             }
 
-            main {
-                padding: 10px;
+            .hero-image {
+                height: 400px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .nav-inner {
+                flex-wrap: wrap;
+                padding: 12px 0;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                padding: 10px 0;
+            }
+
+            .nav-links a {
+                white-space: nowrap;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .skills-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .floating-card {
+                left: -5px;
+            }
+
+            .contact-box {
+                padding: 35px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
             }
         }
     </style>
@@ -108,174 +608,508 @@
 
 <body>
 
-    <header>
-        <h1>Rasina Nur Nabila</h1>
-        <p>Undergraduate Student</p>
-        <p>Sciences of Hadith &amp; Islamic Studies</p>
-        <p>International Islamic University Chittagong (IIUC)</p>
-        <p>Chattogram, Bangladesh</p>
-    </header>
+    <!-- NAVIGATION -->
 
     <nav>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#interests">Interests</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <div class="container nav-inner">
+
+            <a href="#home" class="logo">
+                RN<span>.</span> PORTFOLIO
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#research">Research</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <button class="theme-btn" id="themeToggle"
+                    aria-label="Toggle light and dark theme">
+                ☀
+            </button>
+
+        </div>
     </nav>
+
+    <!-- HERO -->
 
     <main>
 
-        <section id="about">
-            <h2>About Me</h2>
+        <div class="container hero" id="home">
 
-            <p>
-                I am Rasina Nur Nabila, an undergraduate student at the
-                International Islamic University Chittagong (IIUC).
-                I study Sciences of Hadith and Islamic Studies.
-                I am interested in academic learning, Islamic research,
-                Hadith and Sunnah, and academic writing.
-                My goal is to develop my knowledge, skills, and research
-                abilities and contribute positively to society through
-                education and knowledge.
-            </p>
+            <div class="hero-content reveal">
+
+                <div class="eyebrow">
+                    Academic Portfolio · 2026
+                </div>
+
+                <h1>
+                    Rasina Nur<br>
+                    <span class="gradient-text">Nabila.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Undergraduate student in Sciences of Hadith & Islamic Studies
+                    at International Islamic University Chittagong.
+                    Passionate about Islamic research, academic writing,
+                    knowledge, and meaningful contributions to society.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#about" class="btn btn-primary">
+                        Explore My Portfolio ↗
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Get In Touch
+                    </a>
+
+                </div>
+
+                <div class="hero-meta">
+                    <span>IIUC, Chattogram</span>
+                    <span>Hadith & Sunnah</span>
+                    <span>Academic Research</span>
+                </div>
+
+                <div id="clock"></div>
+
+            </div>
+
+            <div class="hero-visual reveal">
+
+                <div class="image-frame"></div>
+
+                <img
+                    class="hero-image"
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+                    alt="Modern academic study and workspace"
+                    loading="eager">
+
+                <div class="floating-card">
+                    <strong>Knowledge. Research. Growth.</strong>
+                    <small>Building a meaningful academic journey.</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ABOUT -->
+
+        <section id="about">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <div class="eyebrow">01 / About Me</div>
+                    <h2>Learning with purpose.<br>
+                        <span class="gradient-text">Growing with knowledge.</span>
+                    </h2>
+                    <p>
+                        My academic journey is focused on understanding
+                        Islamic knowledge, exploring research, and
+                        developing skills that can positively impact society.
+                    </p>
+                </div>
+
+                <div class="grid-2">
+
+                    <div class="card reveal">
+                        <div class="card-icon">📚</div>
+                        <h3>Academic Journey</h3>
+                        <p>
+                            I am an undergraduate student at IIUC,
+                            studying Sciences of Hadith and Islamic Studies.
+                            I enjoy learning, academic reading, and
+                            preparing research-based assignments.
+                        </p>
+                    </div>
+
+                    <div class="card reveal">
+                        <div class="card-icon">✦</div>
+                        <h3>My Vision</h3>
+                        <p>
+                            To become a knowledgeable, responsible,
+                            and compassionate person who uses education,
+                            research, and ethical values to help others
+                            and contribute to society.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
         </section>
+
+        <!-- EDUCATION -->
 
         <section id="education">
-            <h2>Education</h2>
+            <div class="container">
 
-            <div>
-                <h3>B.A. (Honours) in Sciences of Hadith &amp; Islamic Studies</h3>
+                <div class="section-heading reveal">
+                    <div class="eyebrow">02 / Education</div>
+                    <h2>My educational <span class="gradient-text">journey.</span></h2>
+                    <p>
+                        A journey of learning, academic growth,
+                        and developing a deeper understanding of knowledge.
+                    </p>
+                </div>
 
-                <p>
-                    International Islamic University Chittagong (IIUC)
-                </p>
+                <div class="timeline">
 
-                <p>Currently Studying</p>
-            </div>
+                    <div class="timeline-item reveal">
+                        <span class="status">Currently Studying</span>
+                        <h3>B.A. (Honours) in Sciences of Hadith & Islamic Studies</h3>
+                        <p>International Islamic University Chittagong (IIUC)</p>
+                        <p>Chattogram, Bangladesh</p>
+                    </div>
 
-            <div>
-                <h3>Higher Secondary Certificate (HSC)</h3>
+                    <div class="timeline-item reveal">
+                        <span class="status">Higher Secondary Education</span>
+                        <h3>Higher Secondary Certificate (HSC)</h3>
+                        <p>Aparnacharon City Corporation Girls' High School & College</p>
+                    </div>
 
-                <p>
-                    Aparnacharon City Corporation Girls' High School &amp; College
-                </p>
-            </div>
+                    <div class="timeline-item reveal">
+                        <span class="status">Secondary Education</span>
+                        <h3>Secondary School Certificate (SSC)</h3>
+                        <p>Lohagara Sukhchari Uzirvita High School</p>
+                    </div>
 
-            <div>
-                <h3>Secondary School Certificate (SSC)</h3>
-
-                <p>
-                    Lohagara Sukhchari Uzirvita High School
-                </p>
+                </div>
             </div>
         </section>
 
-        <section id="interests">
-            <h2>Academic Interests</h2>
-
-            <ul>
-                <li>Hadith &amp; Sunnah</li>
-                <li>Islamic Studies</li>
-                <li>Islamic Research</li>
-                <li>Social Problems &amp; Islamic Solutions</li>
-                <li>Academic Writing</li>
-                <li>Islamic Ethics and Moral Development</li>
-            </ul>
-        </section>
+        <!-- SKILLS -->
 
         <section id="skills">
-            <h2>Skills &amp; Competencies</h2>
+            <div class="container">
 
-            <h3>Computer &amp; Technical Skills</h3>
+                <div class="section-heading reveal">
+                    <div class="eyebrow">03 / Skills & Competencies</div>
+                    <h2>Tools for <span class="gradient-text">learning & creating.</span></h2>
+                    <p>
+                        Academic, research, and computer application skills
+                        developed through study and practical coursework.
+                    </p>
+                </div>
 
-            <ul>
-                <li>Microsoft Word — Document Preparation &amp; Academic Writing</li>
-                <li>Microsoft Excel — Spreadsheet Management &amp; Data Organization</li>
-                <li>Microsoft Access — Database Management</li>
-                <li>Microsoft PowerPoint — Presentation Design &amp; Preparation</li>
-                <li>HTML — Basic Web Page Development</li>
-                <li>CSS — Basic Web Design &amp; Styling</li>
-                <li>GitHub — Repository Management &amp; Portfolio Hosting</li>
-            </ul>
+                <div class="skills-grid">
 
-            <h3>Academic &amp; Research Skills</h3>
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">📝</div>
+                        <h3>Microsoft Word</h3>
+                        <p>Document preparation and academic writing</p>
+                    </div>
 
-            <ul>
-                <li>Academic Reading &amp; Literature Review</li>
-                <li>Research and Academic Writing</li>
-                <li>Islamic Studies &amp; Hadith Research</li>
-                <li>Academic Assignment Preparation</li>
-                <li>Note Making &amp; Information Organization</li>
-            </ul>
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">📊</div>
+                        <h3>Microsoft Excel</h3>
+                        <p>Spreadsheet management and data organization</p>
+                    </div>
 
-            <h3>Personal &amp; Professional Skills</h3>
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">🗃️</div>
+                        <h3>Microsoft Access</h3>
+                        <p>Database creation and data management</p>
+                    </div>
 
-            <ul>
-                <li>Communication &amp; Interpersonal Skills</li>
-                <li>Time Management &amp; Responsibility</li>
-                <li>Teamwork &amp; Collaboration</li>
-                <li>Willingness to Learn &amp; Develop New Skills</li>
-            </ul>
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">📽️</div>
+                        <h3>Microsoft PowerPoint</h3>
+                        <p>Academic presentations and slide design</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">💻</div>
+                        <h3>HTML & CSS</h3>
+                        <p>Basic web development and styling</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">🌐</div>
+                        <h3>GitHub</h3>
+                        <p>Repository management and portfolio hosting</p>
+                    </div>
+
+                </div>
+
+            </div>
         </section>
+
+        <!-- RESEARCH -->
+
+        <section id="research">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <div class="eyebrow">04 / Academic Interests</div>
+                    <h2>Areas of <span class="gradient-text">exploration.</span></h2>
+                    <p>
+                        Topics that inspire my academic learning
+                        and research interests.
+                    </p>
+                </div>
+
+                <div class="interest-list reveal">
+
+                    <div class="interest-tag">Hadith & Sunnah</div>
+                    <div class="interest-tag">Islamic Studies</div>
+                    <div class="interest-tag">Islamic Research</div>
+                    <div class="interest-tag">Social Problems & Islamic Solutions</div>
+                    <div class="interest-tag">Academic Writing</div>
+                    <div class="interest-tag">Islamic Ethics</div>
+                    <div class="interest-tag">Moral Development</div>
+                    <div class="interest-tag">Contemporary Islamic Issues</div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
 
         <section id="projects">
-            <h2>Academic Projects</h2>
+            <div class="container">
 
-            <div>
-                <h3>Academic Portfolio Website</h3>
+                <div class="section-heading reveal">
+                    <div class="eyebrow">05 / Projects & Coursework</div>
+                    <h2>Learning through <span class="gradient-text">practice.</span></h2>
+                    <p>
+                        Academic projects and practical work
+                        that support my educational journey.
+                    </p>
+                </div>
 
-                <p>
-                    Created a personal academic portfolio website using
-                    HTML and CSS to present educational background,
-                    academic interests, skills, and academic profile.
-                </p>
-            </div>
+                <div class="project-grid">
 
-            <div>
-                <h3>Islamic Research and Assignments</h3>
+                    <div class="card project-card reveal">
 
-                <p>
-                    Prepared academic assignments and research-based
-                    writings on Hadith, Sunnah, Islamic Studies,
-                    and contemporary social issues.
-                </p>
-            </div>
+                        <img
+                            class="project-image"
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
+                            alt="Web design and portfolio project"
+                            loading="lazy">
 
-            <div>
-                <h3>Computer Applications &amp; Academic Projects</h3>
+                        <span class="project-label">WEB DEVELOPMENT</span>
 
-                <p>
-                    Practiced document preparation, spreadsheet
-                    management, database organization, and presentation
-                    development using Microsoft Office applications.
-                </p>
+                        <h3>Academic Portfolio Website</h3>
+
+                        <p>
+                            Developed a personal academic portfolio
+                            using HTML, CSS, and JavaScript to present
+                            educational background, skills, and
+                            academic interests.
+                        </p>
+
+                    </div>
+
+                    <div class="card project-card reveal">
+
+                        <img
+                            class="project-image"
+                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85"
+                            alt="Academic research and writing"
+                            loading="lazy">
+
+                        <span class="project-label">ISLAMIC RESEARCH</span>
+
+                        <h3>Islamic Research & Assignments</h3>
+
+                        <p>
+                            Prepared academic assignments and
+                            research-based writings on Hadith,
+                            Sunnah, Islamic Studies, and contemporary
+                            social issues.
+                        </p>
+
+                    </div>
+
+                    <div class="card project-card reveal">
+
+                        <img
+                            class="project-image"
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+                            alt="Spreadsheet and data organization"
+                            loading="lazy">
+
+                        <span class="project-label">COMPUTER APPLICATIONS</span>
+
+                        <h3>Microsoft Office Coursework</h3>
+
+                        <p>
+                            Practiced document preparation,
+                            spreadsheet management, database
+                            organization, and presentation
+                            development using Microsoft Office.
+                        </p>
+
+                    </div>
+
+                    <div class="card project-card reveal">
+
+                        <img
+                            class="project-image"
+                            src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=85"
+                            alt="Books and academic learning"
+                            loading="lazy">
+
+                        <span class="project-label">ACADEMIC LEARNING</span>
+
+                        <h3>Academic Reading & Note Making</h3>
+
+                        <p>
+                            Organized study notes, reviewed
+                            academic materials, and developed
+                            structured learning resources for
+                            coursework and research.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
         </section>
 
+        <!-- CONTACT -->
+
         <section id="contact">
-            <h2>Contact</h2>
+            <div class="container">
 
-            <p>
-                GitHub:
-                <a href="https://github.com/Rasinanurnabila"
-                   target="_blank">
-                    My GitHub Profile
-                </a>
-            </p>
+                <div class="contact-box reveal">
 
-            <p>Location: Chattogram, Bangladesh</p>
+                    <div class="eyebrow">06 / Contact & Connection</div>
+
+                    <h2>
+                        Let's connect through
+                        <span class="gradient-text">knowledge.</span>
+                    </h2>
+
+                    <p>
+                        Explore my academic journey,
+                        projects, and interests through my
+                        GitHub profile.
+                    </p>
+
+                    <a href="https://github.com/Rasinanurnabila"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary">
+                        Visit My GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
         </section>
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
-        <p>Rasina Nur Nabila | Academic Portfolio</p>
-        <p>International Islamic University Chittagong</p>
-        <p>&copy; 2026 All Rights Reserved</p>
+        <div class="container footer-inner">
+
+            <div>
+                Rasina Nur Nabila · Academic Portfolio
+            </div>
+
+            <div>
+                International Islamic University Chittagong
+            </div>
+
+            <div>
+                © <span id="year"></span> All Rights Reserved
+            </div>
+
+        </div>
     </footer>
 
-</body>
+    <!-- JAVASCRIPT -->
 
+    <script>
+
+        // DARK / LIGHT MODE
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        themeToggle.addEventListener("click", function () {
+
+            document.body.classList.toggle("light");
+
+            const isLight = document.body.classList.contains("light");
+
+            themeToggle.textContent = isLight ? "☾" : "☀";
+
+            localStorage.setItem("portfolioTheme", isLight ? "light" : "dark");
+
+        });
+
+        // LOAD SAVED THEME
+
+        const savedTheme = localStorage.getItem("portfolioTheme");
+
+        if (savedTheme === "light") {
+            document.body.classList.add("light");
+            themeToggle.textContent = "☾";
+        }
+
+        // LIVE CLOCK
+
+        function updateClock() {
+
+            const now = new Date();
+
+            const time = now.toLocaleTimeString("en-US", {
+                timeZone: "Asia/Dhaka",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            document.getElementById("clock").textContent =
+                "Chattogram, Bangladesh · " + time;
+
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+        // CURRENT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // SCROLL REVEAL ANIMATION
+
+        const observer = new IntersectionObserver(function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(function(element) {
+
+            observer.observe(element);
+
+        });
+
+    </script>
+
+</body>
 </html>
